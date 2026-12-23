@@ -6,7 +6,7 @@ A small wrapper for using [Sizlate](https://github.com/simonmcmanus/sizlate) sel
 npm install eleventy-sizlate
 ```
 
-It needs Node 18 or later.
+It needs Node 20.18.1 or later.
 
 ## A layout
 
@@ -33,15 +33,15 @@ const { render } = require('eleventy-sizlate')
 const template = fs.readFileSync('./_includes/layouts/layout.html', 'utf8')
 
 const mappers = {
-  tags: (data) => ({ '.tags li': data.tags.map((tag) => ({ innerText: tag })) })
+  tags: (data) => ({ '.tags li': data.tags })
 }
 
 module.exports = class {
   render(data) {
     return render({ ...data, template }, {
-      title: { innerText: data.title },
-      h1: { innerText: data.title },
-      main: data.content
+      title: data.title,
+      h1: data.title,
+      main: { innerHTML: data.content }
     }, mappers)
   }
 }
@@ -63,7 +63,7 @@ sizlate:
 - `sizlate` holds selectors for this page.
 - `mappers` names functions that turn the page's data into selectors.
 
-If they set the same selector, a mapper wins over the page, and the page wins over the layout. Plain strings go in as HTML, so use `innerText` for words that might hold a `<` or an `&`. The [Sizlate readme](https://github.com/simonmcmanus/sizlate#values) lists everything a selector can be given.
+If they set the same selector, a mapper wins over the page, and the page wins over the layout. Plain strings are escaped, so use `innerHTML` for HTML, such as `data.content`. The [Sizlate readme](https://github.com/simonmcmanus/sizlate#values) lists everything a selector can be given.
 
 ## Warnings
 
@@ -74,6 +74,19 @@ If a selector matches nothing, the build says so and names the first page where 
 ```
 
 Nothing is reported when the value is `false`, `null`, `''` or an empty list, so that is the way to say that a part is optional. To turn warnings off, pass `{ warn: false }`.
+
+## Upgrading to version 2
+
+This version uses Sizlate 6, which escapes plain strings. In each layout, and in any `sizlate` front matter, wrap the ones that hold HTML. Every layout has at least one:
+
+```js
+// before
+main: data.content
+// after
+main: { innerHTML: data.content }
+```
+
+If you miss one, you will see tags as words on the page. An empty string now clears the element too, and lists stay in place. The [Sizlate readme](https://github.com/simonmcmanus/sizlate#upgrading-to-version-6) explains all three.
 
 ## API
 

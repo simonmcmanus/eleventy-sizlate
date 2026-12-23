@@ -4,8 +4,8 @@ const { buildSelectors, render } = require('..')
 
 test('fills a whole page and keeps its doctype, head and body', () => {
     const template = '<!DOCTYPE html><html><head><title></title></head><body><main></main></body></html>'
-    const out = render({ template, content: '<p>Hi</p>' }, { title: 'Hello', main: '<p>Hi</p>' })
-    assert.equal(out, '<!DOCTYPE html><html><head><title>Hello</title></head><body><main><p>Hi</p></main></body></html>')
+    const out = render({ template }, { title: 'Fish & chips', main: { innerHTML: '<p>Hi</p>' } })
+    assert.equal(out, '<!DOCTYPE html><html><head><title>Fish &amp; chips</title></head><body><main><p>Hi</p></main></body></html>')
 })
 
 test('mappers win over the page, and the page over the layout', () => {

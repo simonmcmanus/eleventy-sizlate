@@ -9,7 +9,7 @@
     "author": "Simon McManus",
     "license": "ISC",
     "dependencies": {
-        "sizlate": "^5.1.0"
+        "sizlate": "^6.0.0"
     },
     "keywords": [
         "eleventy",
@@ -21,7 +21,7 @@
         "url": "git+https://github.com/simonmcmanus/eleventy-sizlate.git"
     },
     "engines": {
-        "node": ">= 18"
+        "node": ">= 20.18.1"
     },
     "files": [
         "index.js"
