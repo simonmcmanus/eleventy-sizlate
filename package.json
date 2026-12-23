@@ -1,14 +1,29 @@
 {
     "name": "eleventy-sizlate",
-    "version": "1.0.3",
-    "description": "",
+    "version": "2.0.0",
+    "description": "Use Sizlate selectors in Eleventy layouts.",
     "main": "index.js",
     "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "test": "node --test"
     },
     "author": "Simon McManus",
     "license": "ISC",
     "dependencies": {
-        "sizlate": "^4.2.1"
-    }
+        "sizlate": "^6.0.0"
+    },
+    "keywords": [
+        "eleventy",
+        "sizlate",
+        "templates"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/simonmcmanus/eleventy-sizlate.git"
+    },
+    "engines": {
+        "node": ">= 20.18.1"
+    },
+    "files": [
+        "index.js"
+    ]
 }
